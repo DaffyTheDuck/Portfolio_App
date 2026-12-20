@@ -8,7 +8,7 @@ export const PROFILE = {
 };
 
 
-export const AVAILABILITY = "Open to software engineering roles";
+export const AVAILABILITY = "Open to software engineering roles and freelance projects";
 
 export const HERO_STATS = [
   { num: "50K", label: "tables migrated" },
@@ -18,11 +18,11 @@ export const HERO_STATS = [
 
 export const ABOUT = {
   intro:
-    "I'm Mihir, a system engineer based in Mumbai. I work at Trinamix Systems on the Documantra product. Before that I spent a year at Cere Labs, mostly on compliance tooling and a couple of large data migrations.",
+    "I'm Mihir, a system engineer based in Mumbai. I work at Trinamix Systems on Documantra, a product that processes purchase orders and invoices and turns purchase orders into Oracle sales orders. Before that I spent a year at Cere Labs, mostly on compliance tooling and a couple of large data migrations.",
   spaceNote: "The space theme is here because I like space. There's no bigger reason than that.",
   reading: ["Tharoorosaurus by Shashi Tharoor", "The Origin of Species by Charles Darwin"],
   playing:
-    "Nothing at the moment. I've played most of the Resident Evil and Outlast games, the Call of Duty series up through WWII (that's where my PC stopped keeping up), and No Man's Sky.",
+    "GTA VI. Before that, most of the Resident Evil and Outlast games, the Call of Duty series up through WWII, and No Man's Sky.",
 };
 
 
@@ -40,7 +40,7 @@ export const EXPERIENCES = [
   {
     role: "System Engineer",
     slug: "trinamix",
-    peek: "Implemented Documantra for a client, processing purchase orders end to end on Oracle EBS, ATP and OCI.",
+    peek: "Modified and improved Documantra for a client's specific requirements: purchase orders to sales orders, plus invoices, on Oracle EBS, ATP and OCI.",
     org: "Trinamix Systems Private Limited",
     location: "Mumbai, India (Remote)",
     start: "Jul 2026",
@@ -48,15 +48,16 @@ export const EXPERIENCES = [
     startDate: new Date(2026, 6, 27),
     endDate: null,
     product: "Documantra",
-    summary: null,
+    summary:
+      "Documantra processes the purchase orders and invoices a business receives. It takes each purchase order through to a sales order in Oracle E-Business Suite, and sends anything it can't complete on its own to a person for review.",
     overallStats: [],
     highlights: [
       {
-        title: "Documantra: end-to-end PO processing",
+        title: "Documantra: purchase orders, sales orders and invoices",
         detail:
-          "Implemented Documantra for a client, processing purchase orders end to end against the client's Oracle E-Business Suite and Autonomous Transaction Processing (ATP) databases, running on Oracle Cloud Infrastructure.",
-        stats: [{ num: "1", label: "Client implemented" }],
-        techStack: ["Oracle EBS", "Oracle ATP", "OCI"],
+          "I modified and improved the existing Documantra code to fit a client's specific needs and requirements, using Python and SQL. Their workflow handles hundreds of purchase orders a week, along with invoices, across Oracle E-Business Suite, Autonomous Transaction Processing (ATP) and Oracle Cloud Infrastructure. In UAT, 47 of 50 POs (94%) processed straight through and the other 3 went to human review.",
+        stats: [{ num: "94%", label: "Straight through in UAT" }, { num: "3", label: "Of 50 sent to review" }],
+        techStack: ["Python", "SQL", "Oracle EBS", "Oracle ATP", "OCI"],
       },
     ],
     note: null,
@@ -64,8 +65,8 @@ export const EXPERIENCES = [
   {
   role: "Software Developer",
   slug: "cere-labs",
-  peek: "Led a team of 5 on FDA eCTD dossier automation covering all of 3.2.S and 3.2.P, and took over and finished a stalled 50K-table data migration.",
-  org: "Cere Labs",
+  peek: "Led a team of 5 on FDA eCTD dossier automation covering all of 3.2.S and 3.2.P, and took over Simple Data Sync, a migration product, and finished its stalled 50K-table migration.",
+  org: "Cere Labs Pvt Ltd.",
   location: "Mumbai, India",
   start: "Jul 2025",
   startDate: new Date(2025, 6, 1),
@@ -80,7 +81,7 @@ export const EXPERIENCES = [
     {
       title: "FDA eCTD Dossier Automation",
       detail:
-        "I led a team of 5 on the pipeline that automates FDA eCTD dossier generation, covering the entire 3.2.S (drug substance) and 3.2.P (drug product) sections of Module 3. Each dossier needs 100+ documents, most of which used to be done by hand. Part of this also involved restructuring the regulatory datasets that fed into it, since the raw data wasn't usable as is. It's currently in UAT, being tested against 15+ dossier types, more than the client typically produces in a year. One section that used to take about a week to compile now takes a couple of hours.",
+        "I led a team of 5 on a product that automates FDA eCTD dossier generation, covering the entire 3.2.S (drug substance) and 3.2.P (drug product) sections of Module 3. Each dossier needs 100+ documents, most of which used to be done by hand. Part of this also involved restructuring the regulatory datasets that fed into it, since the raw data wasn't usable as is. It's currently in UAT, being tested against 15+ dossier types, more than the client typically produces in a year. One section that used to take about a week to compile now takes a few hours.",
       stats: [
         { num: "100+", label: "Docs / dossier" },
         { num: "Week → hours", label: "Section compile time", compact: true },
@@ -88,10 +89,9 @@ export const EXPERIENCES = [
       techStack: ["Python", "React", "MySQL", "LLM", "OCR", "FastAPI"],
     },
     {
-      title: "SAP-to-SAP & SQL-to-SQL Migration",
-      codename: "Simple Data Sync",
+      title: "Simple Data Sync",
       detail:
-        "Worked on a SAP-to-SAP and SQL-to-SQL migration covering 50,000 tables. It had stalled after the original project owner left. I took it over and finished it.",
+        "Simple Data Sync is a product for SAP-to-SAP and SQL-to-SQL migration. Its 50,000-table migration had stalled after the original project owner left. I took it over and finished it.",
       stats: [{ num: "50K", label: "Tables migrated" }],
       techStack: ["Python", "React", "MySQL", "SAP HANA", "FastAPI"],
     },
@@ -140,10 +140,41 @@ export const PROJECTS = [
 
 
 export const SKILL_GROUPS = [
-  { label: "Languages & Frameworks", items: ["Python", "TypeScript", "SQL", "FastAPI", "React", "React Native", "Agile"] },
-  { label: "Technologies", items: ["Vector Databases", "Docker", "Git", "Linux", "RabbitMQ", "LLMs", "LangGraph", "Google Cloud Run", "Firebase", "Oracle EBS", "Oracle ATP", "OCI"] },
-  { label: "Practices", items: ["Debugging", "Code Reviews", "Testing"] },
+  { label: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL"] },
+  { label: "Frameworks", items: ["FastAPI", "Node.js", "React", "React Native", "Streamlit"] },
+  { label: "AI", items: ["LLMs", "Gemini", "Claude", "Groq", "LangGraph", "Tool-calling", "Prompt engineering", "Validated output", "Evaluations & testing"] },
+  { label: "Retrieval", items: ["Vector databases", "Semantic search", "Cross-encoder reranking", "OCR"] },
+  { label: "Cloud & Tools", items: ["Docker", "Cloud Run", "Firebase", "OCI", "RabbitMQ", "Git", "Linux", "CI/CD"] },
 ];
+
+/* where each skill was used and what for: [[project or job slugs], note] */
+export const SKILL_NOTES = {
+  Python: [["trinamix", "cere-labs", "regulens"], "Documantra, dossiers, copilot"],
+  TypeScript: [["munch"], "One core for web and Android"],
+  SQL: [["trinamix", "cere-labs"], "Documantra, 50K-table migration"],
+  FastAPI: [["cere-labs"], "Dossier pipeline services"],
+  "Node.js": [["munch"], "The app's API"],
+  React: [["cere-labs", "munch"], "Dossier tool, web app"],
+  "React Native": [["munch"], "Android app, with Expo"],
+  Streamlit: [["regulens"], "The whole interface"],
+  LLMs: [["cere-labs", "munch", "regulens"], "Dossiers, meal logs, fix plans"],
+  Gemini: [["munch", "regulens"], "Meal estimates, remediation plans"],
+  Claude: [["munch"], "Failover for AI calls"],
+  Groq: [["munch"], "Failover for AI calls"],
+  LangGraph: [["munch"], "The coaching agent"],
+  "Tool-calling": [["munch"], "Coach tools that run on-device"],
+  "Validated output": [["munch"], "Schema checks on every AI reply"],
+  "Evaluations & testing": [["munch"], "190+ tests, 600 planner scenarios"],
+  "Vector databases": [["regulens"], "Storing policy and clause vectors"],
+  "Semantic search": [["regulens"], "First pass over the clauses"],
+  "Cross-encoder reranking": [["regulens"], "Telling a \u201cmust\u201d from a \u201cmay\u201d"],
+  OCR: [["cere-labs"], "Reading dossier documents"],
+  Docker: [["cere-labs"], "4+ production deployments"],
+  "Cloud Run": [["munch"], "Hosts the API"],
+  Firebase: [["munch"], "Sign-in and sync"],
+  OCI: [["trinamix"], "Where Documantra runs"],
+  "CI/CD": [["munch"], "Checks and build on every push"],
+};
 
 
 export const VOLUNTEERING = [
@@ -157,7 +188,7 @@ export const VOLUNTEERING = [
     role: "Contributor",
     org: "OpenWISP",
     date: "Dec 2019 – Jan 2020",
-    desc: "Migrated OpenWISP-Users and OpenWISP-IPAM off Python 2 and Django 2. Most of the work was in dependency conflicts and broken tests, not the migration itself.",
+    desc: "Made major code upgrades to OpenWISP-Users and OpenWISP-IPAM, moving them from Python 2 to 3 and Django 2 to 3, resolving dependency conflicts and fixing tests along the way.",
   },
 ];
 
@@ -165,7 +196,7 @@ export const VOLUNTEERING = [
 export const EDUCATION = [
   {
     school: "A.P. Shah Institute of Technology",
-    degree: "B.E., Computer Science & Engineering (AI & ML)",
+    degree: "B.E., Computer Science (AI & ML)",
     date: "Dec 2021 – Jun 2025",
     detail: "CGPA 7.75 / 10.0",
   },

@@ -258,7 +258,7 @@ export default function Portfolio() {
             <p className="pf-eyebrow">{PROFILE.title} · {PROFILE.location}</p>
             <h1 className="pf-name">Mihir Bhave</h1>
             <p className="pf-subhead">
-              <TypewriterText instant={reduce || seenBefore} onDone={markIntroSeen} text="I build and run production systems, with a background in compliance tooling and large-scale data migrations. Currently at Trinamix, working on Documantra." startDelay={1300} />
+              <TypewriterText instant={reduce || seenBefore} onDone={markIntroSeen} text="I build and run production systems, with a background in compliance tooling and large-scale data migrations. Currently at Trinamix, adapting Documantra, which turns purchase orders into sales orders and processes invoices, to client needs." startDelay={1300} />
             </p>
             <ul className="pf-hero-stats" aria-label="Highlights">
               {HERO_STATS.map((st) => (
